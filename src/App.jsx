@@ -8,7 +8,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Profile from "./components/Profile";
 import Login from "./components/Login";
 import Body from "./components/Body";
-import Feed from "./components/Feed";
+import Feed from "./components/feed/Feed";
 
 function App() {
   const [count, setCount] = useState(0);

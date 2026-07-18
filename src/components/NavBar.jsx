@@ -3,7 +3,7 @@ import { useEffect, useReducer } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { BASE_URL } from "../utils/constants";
 import { Link, useNavigate } from "react-router-dom";
-import { addUser } from "../utils/userSlice";
+import { removeUser } from "../utils/userSlice";
 
 const NavBar = () => {
   const user = useSelector((store) => store.user);
@@ -13,12 +13,9 @@ const NavBar = () => {
     console.log("logout user called");
     try {
       await axios
-        .post(`${BASE_URL}auth/logout`)
+        .post(`${BASE_URL}auth/logout`, {}, { withCredentials: true })
         .then((res) => {
-          dispatch(addUser(null));
-          /* Cookies.remove("token");
-            localStorage.clear();
-            sessionStorage.clear(); */
+          dispatch(removeUser(null));
           navigate("/login");
         })
         .catch((res) => {
@@ -67,7 +64,9 @@ const NavBar = () => {
                 </Link>
               </li>
               <li>
-                <a>Settings</a>
+                <Link to={"/feed"} className="justify-between">
+                  Feed
+                </Link>
               </li>
               <li>
                 <a onClick={logoutUser}>Logout</a>

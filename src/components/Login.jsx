@@ -4,29 +4,41 @@ import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
 import { useNavigate } from "react-router-dom";
 import { BASE_URL } from "../utils/constants";
+import { validator } from "react-validation";
 
 const Login = () => {
   const [emailID, setEmailID] = useState("mark@gmail.com");
   const [password, setPassword] = useState("mark@123");
+  const [error, setError] = useState(null);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const handleLogin = () => {
+  const handleLogin = async () => {
     try {
-      const res = axios.post(
-        `${BASE_URL}auth/login`,
-        {
-          emailID,
-          password,
-        },
-        { withCredentials: true },
-      );
-      res.then((res) => {
-        console.log("res", res);
-        dispatch(addUser(res.data.user));
-        return navigate("/feed");
-      });
+      if (!emailID || !password)
+        throw new Error("EmailId and Password required");
+      /* if (!validator.isEmail(emailID)) {
+        throw new Error(`${value} is not a valid email.`);
+      } */
+      await axios
+        .post(
+          `${BASE_URL}auth/login`,
+          {
+            emailID,
+            password,
+          },
+          { withCredentials: true },
+        )
+        .then((res) => {
+          console.log("res", res);
+          dispatch(addUser(res.data.user));
+          return navigate("/feed");
+        })
+        .catch((err) => {
+          const apiMessage = err?.response?.data?.message || "Login failed";
+          setError(apiMessage);
+        });
     } catch (error) {
-      console.log("err", error);
+      setError(error.message ? error.message : "Login failed");
     }
   };
   return (
@@ -52,7 +64,9 @@ const Login = () => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-
+          <p className="text-red-500">
+            {error && "Error :"} {error}
+          </p>
           <button className="btn btn-neutral mt-4" onClick={handleLogin}>
             Login
           </button>
