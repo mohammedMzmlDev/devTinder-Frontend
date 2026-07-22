@@ -30,12 +30,14 @@ const Feed = () => {
 
   return (
     <>
-      {feedData &&
-        feedData.map((feed) => {
-          // console.log("feed", feed);
+      <div className="flex flex-col items-center">
+        {feedData &&
+          feedData.map((feed) => {
+            // console.log("feed", feed);
 
-          return <Card user={feed} />;
-        })}
+            return <Card user={feed} />;
+          })}
+      </div>
     </>
   );
 };

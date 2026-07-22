@@ -6,7 +6,9 @@ const Card = (user) => {
         <img src={user.photoURL} alt="image" />
       </figure>
       <div className="card-body">
-        <h2 className="card-title">{user.firstName}</h2>
+        <h2 className="card-title">
+          {user.firstName} | {user.age}
+        </h2>
         <p>{user.about}</p>
         <div className="card-actions justify-end">
           <button className="btn btn-primary">Connect</button>

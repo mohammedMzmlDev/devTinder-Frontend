@@ -5,7 +5,7 @@ import heroImg from "./assets/hero.png";
 import "./App.css";
 import NavBar from "./components/NavBar";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Profile from "./components/Profile";
+import Profile from "./components/profile/Profile";
 import Login from "./components/Login";
 import Body from "./components/Body";
 import Feed from "./components/feed/Feed";
