@@ -7,9 +7,11 @@ import Card from "./Card";
 
 const Feed = () => {
   const feedData = useSelector((state) => state.feed);
+  // console.log("feedData", feedData[0]);
+
   const [users, setUsers] = useState();
+  const [cardIndex, setCardIndex] = useState(0);
   const dispatch = useDispatch();
-  console.log("feedData", feedData);
 
   const getAllUsers = async () => {
     try {
@@ -28,15 +30,28 @@ const Feed = () => {
     getAllUsers();
   }, []);
 
+  const moveToNextCardHandler = () => {
+    setCardIndex(cardIndex + 1);
+  };
+
   return (
     <>
       <div className="flex flex-col items-center">
-        {feedData &&
-          feedData.map((feed) => {
+        {cardIndex > feedData?.length - 1 ? (
+          <h1>You've reached the limit</h1>
+        ) : (
+          feedData && (
+            /* feedData.map((feed) => {
             // console.log("feed", feed);
 
             return <Card user={feed} />;
-          })}
+          }) */
+            <Card
+              user={feedData[cardIndex]}
+              moveNextAction={moveToNextCardHandler}
+            />
+          )
+        )}
       </div>
     </>
   );

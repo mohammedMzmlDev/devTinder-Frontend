@@ -9,6 +9,9 @@ import Profile from "./components/profile/Profile";
 import Login from "./components/Login";
 import Body from "./components/Body";
 import Feed from "./components/feed/Feed";
+import Connections from "./components/connections/Connections";
+import Friends from "./components/connections/Friends";
+import Register from "./components/Register";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -19,8 +22,12 @@ function App() {
         <Routes>
           <Route path="/" element={<Body />}>
             <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/feed" element={<Feed />} />
+            <Route path="/connections" element={<Connections />} />
+            <Route path="/requests" element={<Feed />} />
+            <Route path="/friends" element={<Friends />} />
           </Route>
         </Routes>
       </BrowserRouter>

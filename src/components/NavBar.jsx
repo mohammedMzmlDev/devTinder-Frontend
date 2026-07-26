@@ -69,6 +69,16 @@ const NavBar = () => {
                 </Link>
               </li>
               <li>
+                <Link to={"/friends"} className="justify-between">
+                  Friends
+                </Link>
+              </li>
+              <li>
+                <Link to={"/connections"} className="justify-between">
+                  Connections
+                </Link>
+              </li>
+              <li>
                 <a onClick={logoutUser}>Logout</a>
               </li>
             </ul>

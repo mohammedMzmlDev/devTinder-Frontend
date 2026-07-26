@@ -70,6 +70,12 @@ const Login = () => {
           <button className="btn btn-neutral mt-4" onClick={handleLogin}>
             Login
           </button>
+          <button
+            className="btn btn-neutral mt-4"
+            onClick={() => navigate("/register")}
+          >
+            New user? Signup
+          </button>
         </fieldset>
       </div>
     </>
