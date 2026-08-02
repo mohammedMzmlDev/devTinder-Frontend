@@ -12,6 +12,7 @@ import Feed from "./components/feed/Feed";
 import Connections from "./components/connections/Connections";
 import Friends from "./components/connections/Friends";
 import Register from "./components/Register";
+import Chat from "./components/connections/Chat";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -28,6 +29,7 @@ function App() {
             <Route path="/connections" element={<Connections />} />
             <Route path="/requests" element={<Feed />} />
             <Route path="/friends" element={<Friends />} />
+            <Route path="/chat/:toUserID" element={<Chat />} />
           </Route>
         </Routes>
       </BrowserRouter>
